@@ -7,21 +7,7 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [
-        {
-          "location": {
-            "x": 0,
-            "y": 0
-          },
-          "nodeIndex": "Sales",
-          "nodeLineageTag": "adc2ff8a-120b-4e8f-b71e-f4409c722506",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        }
-      ],
+      "nodes": [],
       "name": "All tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,

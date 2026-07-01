@@ -1,5 +1,0 @@
-relationship 24f1b1c3-cd39-43e9-a77f-078af950e4f0
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Sales.Date
-	toColumn: LocalDateTable_9c780201-4d70-41c3-8ea4-9359079062c6.Date
-
