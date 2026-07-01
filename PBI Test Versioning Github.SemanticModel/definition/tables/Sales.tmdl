@@ -1,0 +1,67 @@
+table Sales
+	lineageTag: adc2ff8a-120b-4e8f-b71e-f4409c722506
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d970967-4d64-40e4-b307-82b71e84da9d
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 791217e1-cbe8-43b0-bd63-e8adb8da5e6c
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 24f1b1c3-cd39-43e9-a77f-078af950e4f0
+			defaultHierarchy: LocalDateTable_9c780201-4d70-41c3-8ea4-9359079062c6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Zip
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e89ba77-f98f-4ae1-8377-f6954a09ecc1
+		summarizeBy: sum
+		sourceColumn: Zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: db3198ea-7c1a-4111-a6a3-31cf2db5d7ca
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: d89fce15-46b4-49e0-8182-9d5608dffa39
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Metrodata\Internal\DIAD\DIAD Student\Data\USSales\Sales.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", Int64.Type}, {"Date", type date}, {"Zip", Int64.Type}, {"Units", Int64.Type}, {"Revenue", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
